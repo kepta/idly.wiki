@@ -42,15 +42,6 @@ idly.updateStore({
 ```
 
 ```javascript
-// updating the zoom
-idly.updateStore({
-  map: {
-    zoom: 19,
-  },
-});
-```
-
-```javascript
 // updating multiple things
 idly.updateStore({
   tab: {
