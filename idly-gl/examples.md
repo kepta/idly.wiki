@@ -1,20 +1,8 @@
-### Using from NPM
+### Simple Example
 
-```Javascript
-import IdlyGl from 'idly-gl';
+You can simple use idly-gl directly from the CDN `unpkg` and put it in your HTML page.
 
-mapboxgl.accessToken = '<access_token>';
-
-var map = new mapboxgl.Map({
-    container: 'map', // container id
-    style: 'mapbox://styles/mapbox/satellite-v9',
-});
-map.addControl(new idlygl.IdlyGlPlugin());
-```
-
-### Using directly in HTML
-
-<details>
+_*Head over to mapbox-gl [documentation](https://www.mapbox.com/mapbox-gl-js/example/simple-map/) in case you aren't familiar with it.*_
 
 ```html
 <html>
@@ -44,4 +32,24 @@ map.addControl(new idlygl.IdlyGlPlugin());
 </html>
 ```
 
-</details>
+### Using with module Bundlers (Webpack, Rollup, etc)
+
+If you have a modern javascript application, you can use npm to install `idly-gl` and then import it like any other npm module. Visit [API.md](https://github.com/kepta/idly/wiki/idly-gl/API.md)
+
+```bash
+npm install --save idly-gl
+```
+
+```Javascript
+import IdlyGl from 'idly-gl';
+import mapboxgl from 'mapbox-gl/dist/mapbox-gl';
+
+mapboxgl.accessToken = '<access_token>';
+
+var map = new mapboxgl.Map({
+    container: 'map', // container id
+    style: 'mapbox://styles/mapbox/satellite-v9',
+});
+
+map.addControl(new idlygl.IdlyGlPlugin());
+```
