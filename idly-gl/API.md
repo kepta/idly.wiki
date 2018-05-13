@@ -100,6 +100,18 @@ dataPromise.then(data => console.log(data)); // prints all of the associated OSM
 
 _*Note: It can be possible that the data is undefined*_
 
+### Get tags, attributes and other data for an OSM ID
+
+```javascript
+let store = idly.getStore();
+const entityId = store.interaction.selectedId;
+const dataPromise = idly.getEntity(entityId);
+
+dataPromise.then(data => console.log(data)); // prints all of the associated OSM data
+```
+
+_*Note: It can be possible that the data is undefined*_
+
 ## All Properties
 
 | Property                   | Description                                                                                                                                                                                   | Type                                                |
