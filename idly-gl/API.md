@@ -70,7 +70,7 @@ idly.updateStore({
 let store = idly.getStore();
 store.interaction.selectedId = 'r123'; // DO NOT DO THIS!
 
-// do this instead
+// Do this instead!
 idly.updateStore({
   interaction: {
     selectedId: 'r123',
@@ -86,19 +86,31 @@ idly.onChange(store => {
 });
 ```
 
-**Warning: Do not directly set a value to store object, instead use `updateStore` instead.**
+**Warning: Do not directly set a value to store object, use `updateStore` instead.**
+
+### Get tags, attributes and other data for an OSM ID
+
+```javascript
+let store = idly.getStore();
+const entityId = store.interaction.selectedId;
+const dataPromise = idly.getEntity(entityId);
+
+dataPromise.then(data => console.log(data)); // prints all of the associated OSM data
+```
+
+_*Note: It can be possible that the data is undefined*_
 
 ## All Properties
 
-| Property                   | Description                                                                                                                                                                               | Type                                                | Default                 |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- | ----------------------- |
-| [tab.active]()             | Current value of the active tab.                                                                                                                                                          | `Info` , `Tags` , `Tree` , `Layers`                 | `Info`                  |
-| [interaction.hoverId]()    | The entity which is currently hovered. The hovering effect can be seen as an orange highlight around an entity.                                                                           | `String` _*(OSM iD prepended with `n`, `w` & `r`)*_ |                         |
-| [interaction.selectedId]() | The entity which is currently selected. The selection effect can be seen as blue highlight around an entity.                                                                              | `String` _*(OSM iD prepended with `n`, `w` & `r`)*_ |                         |
-| [map.loading]()            | The current data loading state of idly.                                                                                                                                                   | `Boolean`                                           |                         |
-| [map.layers]()             | All of the mapbox-gl layers of idly.                                                                                                                                                      | `Array<Mapboxgl layers>`                            | []                      |
-| [map.featureCollection]()  | The geojson representation of all the osm entities in current view.                                                                                                                       | `FeatureCollection`                                 | Empty FeatureCollection |
-| [map.zoom]()               | The current zoom level of map.                                                                                                                                                            | `Number`                                            | 17                      |
-| [map.layerOpacity]()       | The opacity of idly-gl layers.                                                                                                                                                            | `Number`                                            | 1                       |
-| [map.quadkeys]()           | The current quadkeys of the current view.                                                                                                                                                 | `Array<String>`                                     | []                      |
-| [map.beforeLayer]()        | The mapboxgl layer id to render idly-gl layers below it. Use it when you want to prevent idly-gl's layer from hiding your apps layer. Make sure the layer is already rendered on the map. | `String`                                            |                         |
+| Property                   | Description                                                                                                                                                                                   | Type                                                |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| [tab.active]()             | Current value of the active tab.                                                                                                                                                              | `Info` , `Tags` , `Tree` , `Layers`                 |
+| [interaction.hoverId]()    | The entity which is currently hovered. The hovering effect can be seen as an orange highlight around an entity.                                                                               | `String` _*(OSM iD prepended with `n`, `w` & `r`)*_ |
+| [interaction.selectedId]() | The entity which is currently selected. The selection effect can be seen as blue highlight around an entity.                                                                                  | `String` _*(OSM iD prepended with `n`, `w` & `r`)*_ |
+| [map.loading]()            | The current data loading state of idly.                                                                                                                                                       | `Boolean`                                           |
+| [map.layers]()             | All of the mapbox-gl layers of idly.                                                                                                                                                          | `Array<Mapboxgl layers>`                            |
+| [map.featureCollection]()  | The geojson representation of all the osm entities in current view.                                                                                                                           | `FeatureCollection`                                 |
+| [map.zoom]()               | The current zoom level of map.                                                                                                                                                                | `Number`                                            |
+| [map.layerOpacity]()       | The opacity of idly-gl layers.                                                                                                                                                                | `Number`                                            |
+| [map.quadkeys]()           | The current quadkeys of the current view.                                                                                                                                                     | `Array<String>`                                     |
+| [map.beforeLayer]()        | The layer `id` to render all of the idly-gl layers under it. Use it when you want to prevent idly-gl's layer from hiding your apps layer. Make sure the layer is already rendered on the map. | `String`                                            |
