@@ -2,11 +2,12 @@
 
 <!-- toc -->
 
-* [Simple Example](#simple-example)
-* [Using with module Bundlers (Webpack, Rollup, etc)](#using-with-module-bundlers-webpack-rollup-etc)
-* [Using Bing satellite map](#using-bing-satellite-map)
-* [Using with mapillary vectory layer]()
-  <!-- tocstop -->
+- [Simple Example](#simple-example)
+- [Using with module Bundlers (Webpack, Rollup, etc)](#using-with-module-bundlers-webpack-rollup-etc)
+- [Using Bing satellite map](#using-bing-satellite-map)
+- [Using with mapillary or any third part vector tile source](#using-with-mapillary-or-any-third-part-vector-tile-source)
+
+<!-- tocstop -->
 
 ### Simple Example
 
