@@ -2,7 +2,7 @@
 
 IdlyGl uses a [store](https://github.com/kepta/idly/blob/master/packages/idly-gl/src/store/index.ts#L13) object which is the central source of truth.
 
-_*[Visit](https://github.com/kepta/idly/wiki/API#all-properties) to see the list of all the possible values that you can read/write to the store.*_
+_*Jump to [All Properties](https://github.com/kepta/idly/wiki/API#all-properties) to see the list of all the possible values that you can read/write to the store.*_
 
 _*Head over to the [wiki](https://github.com/kepta/idly/wiki/Examples) for more examples.*_
 
